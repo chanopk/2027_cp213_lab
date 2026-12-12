@@ -7,9 +7,7 @@ repo นี้ใช้ **ส่งงาน Lab ทุกคาบ** ของ�
 
 ## เริ่มที่นี่
 
-1. อ่าน [สไลด์บท 0 · แนะนำรายวิชา](https://claude.ai/artifact/3N5M6i5FnokDbNPAJFFimP)
-2. ทำ [การบ้านก่อนคาบ 1](labs/lab01.md) ให้เสร็จ (ติดตั้ง Android Studio ใช้เวลานาน)
-3. ส่ง **username GitHub + รหัสนิสิต** ให้อาจารย์ แล้วกดรับคำเชิญเข้า repo นี้ (คำเชิญหมดอายุใน 7 วัน)
+อ่าน [สไลด์บท 0 · แนะนำรายวิชา](https://claude.ai/artifact/3N5M6i5FnokDbNPAJFFimP)
 
 ## สไลด์และโจทย์ Lab
 
@@ -20,15 +18,6 @@ repo นี้ใช้ **ส่งงาน Lab ทุกคาบ** ของ�
 | 2 | SDLC: Waterfall → Agile → AI-DLC | [เปิด](https://claude.ai/artifact/GgEne7fcjzanjZuwCDLhw5) | [lab02](labs/lab02.md) |
 | 3 | Kotlin Quick Tour & UX/UI Design | [เปิด](https://claude.ai/artifact/GomnS8EqmepNH5WwPv5Xpb) | [lab03](labs/lab03.md) |
 | 4 | Trade-off Thinking | [เปิด](https://claude.ai/artifact/Sqa17Lo7vRAT66u5knMA2d) | [lab04](labs/lab04.md) |
-| 5 | Anatomy of a Mobile App & Declarative UI | [เปิด](https://claude.ai/artifact/8zWXUrYYiaWQs7Ygyn4EiE) | [lab05](labs/lab05.md) |
-| 6 | UI Components & Material 3 | [เปิด](https://claude.ai/artifact/EDiVDvvVoQcGue2MtcZAUp) | [lab06](labs/lab06.md) |
-| 7 | Lists, Screen Patterns & Pagination | [เปิด](https://claude.ai/artifact/Tobai2J6ZibaSXYH2cBjQw) | [lab07](labs/lab07.md) |
-| 8 | Lifecycle & Navigation 3 | [เปิด](https://claude.ai/artifact/4jXdVvKqxzULoCjtFH1jaD) | [lab08](labs/lab08.md) |
-| 9 | App Architecture | [เปิด](https://claude.ai/artifact/JZesvyfBgjP9PQ5DHnomzV) | [lab09](labs/lab09.md) |
-| 10 | Data, Network & Offline-first | [เปิด](https://claude.ai/artifact/H6XWVBV7mwgc5dW4X2uVYN) | [lab10](labs/lab10.md) |
-| 11 | Permission, I/O, Sensors & On-device AI | [เปิด](https://claude.ai/artifact/UxgUQurbTvpAkwKBBtYJVs) | [lab11](labs/lab11.md) |
-| 12 | Debug, Test, Security & Deploy | [เปิด](https://claude.ai/artifact/LDd8gYDySJeTnz3SQtXKUn) | [lab12](labs/lab12.md) |
-| 13 | Future Trend & Recap | [เปิด](https://claude.ai/artifact/DaMxCQuWp7Uaiw4G5tKFjH) | [lab13](labs/lab13.md) |
 
 หนึ่งบทอาจใช้มากกว่าหนึ่งคาบ อาจารย์จะบอกในคาบว่าวันนี้ทำ Lab ไหน
 
@@ -71,13 +60,9 @@ main                  ← อาจารย์ดูแล: README, .gitignore,
 
 ## ข้อห้าม
 
-- ห้าม commit บน `main` หรือ branch ของคนอื่น (`main` ถูกล็อกไว้ push ไม่ได้)
+- ห้าม commit บน `main` หรือ branch ของคนอื่น
 - ห้ามลบ branch ของตัวเอง ประวัติการส่งงานอยู่ในนั้น
-- ห้ามส่ง key, password, token, `google-services.json`, `local.properties`, ไฟล์ keystore ขึ้น repo
 - ถ้าในแท็บ Changes เห็น `build/`, `.gradle/` หรือ `local.properties` ให้หยุดแล้วแจ้งอาจารย์ (`.gitignore` ควรกันไว้ให้แล้ว)
-
-> [!WARNING]
-> key ที่หลุดขึ้น GitHub แล้ว ลบ commit ทิ้งก็ยังอยู่ในประวัติ ต้องยกเลิก key นั้นทันทีแล้วแจ้งอาจารย์
 
 ## ใช้ AI ใน Lab
 
