@@ -1,0 +1,26 @@
+# ===== Android / Gradle =====
+build/
+.gradle/
+.kotlin/
+.cxx/
+.externalNativeBuild/
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# ===== ไฟล์เฉพาะเครื่อง =====
+local.properties
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# ===== ความลับ ห้ามขึ้น GitHub =====
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+.env
+.env.*
