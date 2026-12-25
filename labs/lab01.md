@@ -1,12 +1,12 @@
 # Lab 1 — ติดตั้งเครื่องมือ ทดลองใช้ AI agent และส่งงานด้วย Git
 
-**เวลา:** ในคาบ 13:40–16:00 ทำสลับกับบรรยาย · **ทำ:** เดี่ยว · **ส่ง:** โฟลเดอร์ `lab01/` บน branch รหัสนิสิตใน repo Lab · [วิธีส่งงาน](../README.md#วิธีส่งงาน)
+**เวลา:** ในคาบ 13:40–16:00 ทำสลับกับบรรยาย · **ทำ:** เดี่ยว · **ส่ง:** โฟลเดอร์ `lab01/` บน branch รหัสนิสิตใน repo Lab · push ภายใน 16:00 · [วิธีส่งงาน](../README.md#วิธีส่งงาน)
 
 บทนี้มี 2 lab ต่อกัน
 
 | Lab | ทำอะไร | ส่งอะไร |
 |---|---|---|
-| **Lab 1** | ติดตั้ง ตรวจสอบ และทดลองใช้ Android Studio + Android CLI + Android skills | ภาพหน้าจอ + ผลคำสั่งตาม Checkpoint A–D |
+| **Lab 1** | ติดตั้ง ตรวจสอบ และทดลองใช้ Android Studio + Agent Mode แล้วอ่านโค้ดที่ได้ | ภาพหน้าจอ + คำตอบตาม Checkpoint A–B |
 | **Lab 2** | Git: ส่ง Lab ผ่าน branch ของตัวเองด้วย GitHub Desktop | commit งาน Lab 1 บน branch `<รหัสนิสิต>` |
 
 **ลำดับในคาบ (เวลาโดยประมาณ)**
@@ -15,8 +15,8 @@
 |---|---|
 | 13:40–14:15 | Lab 1 ส่วน A: เปิด Android Studio ให้ Setup Wizard โหลด SDK ค้างไว้ → สร้าง `HelloCP213` → สร้าง emulator → Run |
 | 14:15–14:35 | Lab 1 ส่วน A ข้อ 6: ลองถาม Gemini ใน Android Studio |
-| 14:35–15:00 | Lab 1 ส่วน B + C: ติดตั้ง Android CLI → ลองคำสั่ง → Android skills |
-| 15:05–15:25 | Lab 1 ส่วน D: สั่ง agent สร้าง CounterCP213 |
+| 14:35–15:00 | Lab 1 ส่วน A: ตามเก็บที่ยังค้าง (emulator / Gradle) · คนเสร็จแล้วเริ่มส่วน B ได้เลย |
+| 15:05–15:25 | Lab 1 ส่วน B: สั่ง Agent Mode สร้าง CounterCP213 → เปิดโค้ดอ่าน → จดว่าต้องตรวจอะไร |
 | 15:25–15:35 | คำถาม Trade-off |
 | 15:35–16:00 | Lab 2 ส่วน A–C: GitHub Desktop → clone → branch รหัสนิสิต → commit `lab01/` → push |
 
@@ -34,7 +34,7 @@
 
 ---
 
-## Lab 1 · ติดตั้ง ตรวจสอบ และทดลองใช้ Android Studio + Android CLI + Android skills
+## Lab 1 · ติดตั้ง ตรวจสอบ และทดลองใช้ Android Studio + Agent Mode
 
 ### ส่วน A · Android Studio
 
@@ -47,74 +47,25 @@
 
 ✅ **Checkpoint A:** ภาพหน้าจอแอปรันบน emulator + ภาพหน้าจอคำตอบจาก Gemini
 
-### ส่วน B · Android CLI
+### ส่วน B · สั่ง Agent Mode
 
-1. ดาวน์โหลดและติดตั้ง Android CLI จาก [developer.android.com/tools/agents](https://developer.android.com/tools/agents) (เลือกตามระบบปฏิบัติการ)
-2. ตรวจว่าติดตั้งแล้ว เปิด terminal ใหม่แล้วรัน:
+ใช้ **Agent Mode ในแผง Gemini ของ Android Studio**
 
-   ```bash
-   android -V        # เห็นเลขเวอร์ชัน = ติดตั้งสำเร็จ
-   android update    # อัปเดตเป็นล่าสุด
-   android info      # ดูว่าใช้ SDK ตัวไหน (ควรเป็นตัวเดียวกับที่ Android Studio ติดตั้ง)
-   ```
-
-   - macOS/Linux เช็คได้อีกทางด้วย `which android`
-   - ถ้า `android info` ชี้ SDK ไม่ถูกตัว ใช้ `--sdk=<path>` หรือใส่ไว้ในไฟล์ `.androidrc`
-3. ตั้งค่าให้ agent ใช้ได้:
-
-   ```bash
-   android init
-   ```
-
-4. ลองใช้งานด้วยมือก่อน (ยังไม่ใช้ agent):
-
-   ```bash
-   android create --list                                  # ดู template ที่มี
-   android create --name="HelloCLI" --output=./hello-cli  # สร้างโปรเจ็ค
-   android emulator list                                  # มี emulator จากส่วน A ไหม
-   cd hello-cli
-   android run :app                                       # build + รันบน emulator
-   android docs search "What is Jetpack Compose?"         # ค้นเอกสารทางการ
-   ```
-
-✅ **Checkpoint B:** ผลของ `android -V` และ `android info` + ภาพแอป HelloCLI บน emulator
-
-### ส่วน C · Android skills
-
-1. ดู skill ที่มี:
-
-   ```bash
-   android skills list
-   ```
-
-2. เลือก skill มา 1 ตัว ติดตั้ง แล้วเขียนสั้นๆ ว่า skill นั้นทำอะไร:
-
-   ```bash
-   android skills add <skill-name>
-   ```
-
-3. เปิดไฟล์ `SKILL.md` ของ skill นั้นอ่านดู → ตอบ: agent จะใช้ skill นี้ **เมื่อไหร่** (ดูจาก `description`)
-
-✅ **Checkpoint C:** รายชื่อ skill ที่ติดตั้ง + คำตอบ 2–3 บรรทัด
-
-### ส่วน D · ทดลองสั่ง agent
-
-ใช้ agent ตัวไหนก็ได้ (Agent Mode ใน Android Studio / Gemini CLI / Claude Code / Codex / Antigravity)
-
-1. ถ้าใช้ agent ภายนอก ติดตั้ง plugin Android CLI ตาม [หน้า agent plugins](https://developer.android.com/tools/agents/android-cli/agent-plugins) หรือใช้ skill จาก `android init`
+1. สร้างโปรเจ็คใหม่ **Empty Activity** ชื่อ `CounterCP213` แล้วเปิดแผง Gemini สลับเป็น **Agent Mode**
 2. สั่ง agent (ปรับคำได้):
 
    ```text
-   สร้างแอป Android ด้วย Jetpack Compose ชื่อ CounterCP213 มีตัวเลขตรงกลางและปุ่ม + กับ − ห้ามติดลบ แล้ว build และรันบน emulator ให้ดู
+   ทำหน้าจอนับเลขในโปรเจ็คนี้ด้วย Jetpack Compose มีตัวเลขตรงกลางและปุ่ม + กับ − ห้ามติดลบ แล้ว build และรันบน emulator ให้ดู
    ```
 
 3. สังเกตและจด:
-   - agent วางแผนว่าอะไร ใช้คำสั่ง `android` อะไรบ้าง
+   - agent วางแผนว่าอะไร แก้ไฟล์ไหนบ้าง
    - มีตรงไหนที่ agent ถามหรือขออนุญาตเรา
    - ผลที่ได้ตรงกับที่สั่งไหม (ลองกด − ตอนเป็น 0)
-4. สั่งแก้ 1 ครั้ง เช่น "เปลี่ยนสีปุ่มตามธีม และเพิ่มปุ่ม reset"
+4. **เปิดไฟล์ที่ agent แก้ อ่านเอง** แล้วชี้ให้ได้ว่าบรรทัดไหนทำให้ "ห้ามติดลบ"
+5. สั่งแก้ 1 ครั้ง เช่น "เปลี่ยนสีปุ่มตามธีม และเพิ่มปุ่ม reset" (ถ้าเวลาไม่พอ ทำข้อนี้เป็นการบ้านได้)
 
-✅ **Checkpoint D:** ภาพแอป CounterCP213 + ตอบ 3 ข้อ:
+✅ **Checkpoint B:** ภาพแอป CounterCP213 + ภาพหน้าจอโค้ดบรรทัดที่กันติดลบ + ตอบ 3 ข้อ:
 
 1. agent ทำอะไรเองได้บ้าง โดยที่เราไม่ต้องทำ
 2. เราต้องตรวจหรือแก้อะไรเอง
@@ -124,9 +75,7 @@
 
 | อาการ | สาเหตุที่เป็นไปได้ | แก้ |
 |---|---|---|
-| `android: command not found` | ยังไม่อยู่ใน PATH | เปิด terminal ใหม่ / เช็คขั้นตอนติดตั้ง |
 | Emulator ช้ามาก / เปิดไม่ขึ้น | RAM น้อย, ไม่ได้เปิด virtualization ใน BIOS | ใช้เครื่องจริงผ่าน USB debugging แทน |
-| `android info` เห็น SDK คนละตัว | มี SDK หลายชุดในเครื่อง | ใช้ `--sdk=` หรือ `.androidrc` |
 | Gradle sync นาน | ครั้งแรกต้องโหลดเยอะ | รอ / ใช้เน็ตที่เร็วกว่า |
 
 ---
@@ -161,7 +110,7 @@ main                  ← อาจารย์ดูแล: README (วิธ�
 │   ├── lab01/
 │   │   ├── README.md   # คำตอบ checkpoint
 │   │   ├── images/     # ภาพหน้าจอ
-│   │   └── HelloCLI/   # โปรเจ็คจาก lab (ถ้ามี)
+│   │   └── CounterCP213/   # โปรเจ็คจาก lab (ถ้ามี)
 │   ├── lab02/
 │   └── ...
 ├── 6501234568
@@ -194,9 +143,9 @@ main                  ← อาจารย์ดูแล: README (วิธ�
 ### ส่วน C · ส่งงาน Lab 1
 
 1. **Repository › Show in Explorer/Finder** → สร้างโฟลเดอร์ `lab01/` ใส่:
-   - `README.md` คำตอบ checkpoint A–D ของ Lab 1 + คำตอบ Trade-off
+   - `README.md` คำตอบ checkpoint A–B ของ Lab 1 + คำตอบ Trade-off
    - `images/` ภาพหน้าจอ
-   - (ถ้ามี) โปรเจ็ค `HelloCLI/`, `CounterCP213/`
+   - (ถ้ามี) โปรเจ็ค `HelloCP213/`, `CounterCP213/`
 2. กลับมา GitHub Desktop → แท็บ **Changes** ดูรายการไฟล์
    - ต้องไม่มี `build/`, `.gradle/`, `local.properties` (`.gitignore` ใน main กันไว้ให้แล้ว ถ้าเห็นให้แจ้งอาจารย์)
 3. commit **อย่างน้อย 2 ครั้ง** ให้ฝึก commit เล็กและทำเรื่องเดียว
