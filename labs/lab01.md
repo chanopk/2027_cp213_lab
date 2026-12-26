@@ -25,15 +25,6 @@
 
 ---
 
-## การบ้านก่อนคาบ 1 (บังคับ ไม่งั้นทำไม่ทันในคาบ)
-
-- โน้ตบุ๊ก RAM 8 GB ขึ้นไป (แนะนำ 16 GB) พื้นที่ว่าง 20 GB+
-- **ดาวน์โหลดและติดตั้ง Android Studio ให้เสร็จ** (ไฟล์ใหญ่ เน็ตห้องอาจช้า) ถ้าทำได้ให้ผ่าน Setup Wizard โหลด SDK มาก่อนเลย
-- บัญชี Google (ใช้กับ Gemini ใน Android Studio) และบัญชี GitHub (ส่ง username ให้อาจารย์ก่อนคาบ เพื่อเชิญเข้า repo Lab)
-- ติดตั้ง [GitHub Desktop](https://desktop.github.com/download/)
-
----
-
 ## Lab 1 · ติดตั้ง ตรวจสอบ และทดลองใช้ Android Studio + Agent Mode
 
 ### ส่วน A · Android Studio
@@ -122,7 +113,7 @@ main                  ← อาจารย์ดูแล: README (วิธ�
 
 ### ส่วน A · ตั้งค่า (ครั้งแรกครั้งเดียว)
 
-1. สมัคร GitHub (ถ้ายังไม่มี) แล้วส่ง **username + รหัสนิสิต** ให้อาจารย์ตามช่องทางที่อาจารย์แจ้ง
+1. สมัคร GitHub (ถ้ายังไม่มี)
 2. รับคำเชิญ: เข้าอีเมล หรือ github.com → แจ้งเตือน → **Accept invitation** (คำเชิญหมดอายุใน 7 วัน)
 3. ดาวน์โหลดและติดตั้ง [GitHub Desktop](https://desktop.github.com/download/) → **Sign in to GitHub.com**
 4. ตั้งชื่อ/อีเมลให้ commit: GitHub Desktop จะถามตอนเปิดครั้งแรก (Configure Git) ใช้ชื่อจริงหรือชื่อที่อาจารย์จำได้
